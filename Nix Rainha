@@ -1,0 +1,136 @@
+import time
+import os
+from tqdm import tqdm
+from colorama import Fore, Style, init
+
+init(autoreset=True)
+
+RED = Fore.RED
+RESET = Style.RESET_ALL
+CLEAR = "clear" if os.name != "nt" else "cls"
+
+# ============================
+# CAIXINHA PADRÃO
+# ============================
+def caixa(titulo, linhas=[]):
+    topo = f"{RED}╭┄┄┄┄┄┄❲ {titulo} ❳┄┄┄┄┄┄╮{RESET}"
+    corpo = "\n".join([f"{RED}├┄┄┄❲ {linha} ❳{RESET}" for linha in linhas])
+    baixo = f"{RED}╰┄┄┄┄┄┄┄┄┄┄┄╯{RESET}"
+    return f"{topo}\n{corpo}\n{baixo}"
+
+# ============================
+# CAIXA DE BANNER
+# ============================
+def caixa_banner(banner):
+    linhas = banner.split("\n")
+    topo = f"{RED}╭┄┄┄┄┄┄❲ BANNER ❳┄┄┄┄┄┄╮{RESET}"
+    corpo = "\n".join([f"{RED}│ {linha}{RESET}" for linha in linhas])
+    baixo = f"{RED}╰┄┄┄┄┄┄┄┄┄┄┄╯{RESET}"
+    return f"{topo}\n{corpo}\n{baixo}"
+
+# ============================
+# BARRA DE CARREGAMENTO
+# ============================
+def barra_carregamento(qtd, delay):
+    print(RED + "╭┄┄┄┄┄┄❲ PROCESSO ❳┄┄┄┄┄┄╮")
+    print(RED + "│ Aguardando enquanto o processo é executado...")
+    print(RED + "│")
+    print(RED + "│ Carregando...")
+
+    for i in tqdm(range(qtd), bar_format=RED + "│ {l_bar}{bar}{r_bar}"):
+        time.sleep(delay)
+
+    print(RED + "╰┄┄┄┄┄┄┄┄┄┄┄╯" + RESET)
+
+# ============================
+# MENU PRINCIPAL
+# ============================
+def menu():
+    os.system(CLEAR)
+
+    banner = """███╗░░██╗██╗██╗░░██╗
+████╗░██║██║╚██╗██╔╝
+██╔██╗██║██║░╚███╔╝░
+██║╚████║██║░██╔██╗░
+██║░╚███║██║██╔╝╚██╗
+╚═╝░░╚══╝╚═╝╚═╝░░╚═╝
+
+██████╗░░█████╗░██╗███╗░░██╗██╗░░██╗░█████╗░
+██╔══██╗██╔══██╗██║████╗░██║██║░░██║██╔══██╗
+██████╔╝███████║██║██╔██╗██║███████║███████║
+██╔══██╗██╔══██║██║██║╚████║██╔══██║██╔══██║
+██║░░██║██║░░██║██║██║░╚███║██║░░██║██║░░██║
+╚═╝░░╚═╝╚═╝░░╚═╝╚═╝╚═╝░░╚══╝╚═╝░░╚═╝╚═╝░░╚═╝"""
+
+    print(caixa_banner(banner))
+
+    opcoes = [
+        "1 Nix Rainha > Denúncia",
+        "2 Nix Rainha > Spam",
+        "3 Nix Rainha > Denúncia Dupla",
+        "4 Nix Rainha > Spam Duplo",
+        "5 Delay",
+        "6 Sair"
+    ]
+
+    print(caixa("MENU PRINCIPAL", opcoes))
+
+    escolha = input(f"{RED}Digite a opção: {RESET}")
+    return escolha
+
+# ============================
+# PROCESSAMENTO
+# ============================
+def executar(tipo):
+    os.system(CLEAR)
+
+    print(caixa("INFORMAÇÕES", [
+        f"Modo Selecionado: {tipo}"
+    ]))
+
+    numero = input(RED + "Número do alvo: " + RESET)
+    qtd = int(input(RED + "Quantidade: " + RESET))
+    delay_op = input(RED + "Delay? (s/n): " + RESET)
+
+    delay = 0.2 if delay_op.lower() == "s" else 0
+
+    barra_carregamento(qtd, delay)
+
+    print(caixa("RELATÓRIO FINAL", [
+        f"Número do Alvo: {numero}",
+        f"Ação Executada: {tipo}",
+        f"Quantidade: {qtd}",
+        f"Delay: {'Sim' if delay > 0 else 'Não'}",
+        "Painel: NIX RAINHA",
+        "Versão: 1.0"
+    ]))
+
+    input(f"{RED}\nPressione ENTER para voltar ao menu...{RESET}")
+
+# ============================
+# LOOP PRINCIPAL
+# ============================
+while True:
+    opc = menu()
+
+    if opc == "1":
+        executar("Denúncia")
+
+    elif opc == "2":
+        executar("Spam")
+
+    elif opc == "3":
+        executar("Denúncia Dupla")
+
+    elif opc == "4":
+        executar("Spam Duplo")
+
+    elif opc == "5":
+        os.system(CLEAR)
+        print(caixa("DELAY", ["Opção ativada no modo de seleção"]))
+        input("ENTER para voltar...")
+    
+    elif opc == "6":
+        os.system(CLEAR)
+        print(caixa("SAINDO", ["Obrigado por usar o painel Nix Rainha"]))
+        break
